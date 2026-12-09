@@ -76,6 +76,10 @@ class TestCutKit(unittest.TestCase):
         xml.dom.minidom.parseString(svg)  # raises if the SVG is broken
         self.assertIn("Nuts &amp; Bolts &lt;M3&gt; front", svg)
 
+    def test_unwritable_output_gives_error_not_crash(self):
+        bad = os.path.join(os.path.dirname(__file__), "no_such_dir", "bin.svg")
+        self.assertEqual(cutkit.main(["--width", "10", "--depth", "10", "--height", "10", "-o", bad]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
