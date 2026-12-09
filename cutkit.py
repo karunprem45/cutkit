@@ -11,6 +11,7 @@ Check the color and line-weight rules of your own shop before you cut.
 import argparse
 import math
 import sys
+from xml.sax.saxutils import escape
 
 CUT = "#FF0000"
 ENGRAVE = "#0000FF"
@@ -166,7 +167,7 @@ def to_svg(placed, sheet_w, sheet_h, label):
         cx, cy = (x0 + x1) / 2, sheet_h - (y0 + y1) / 2
         text = f"{label} {name}" if label else name
         out.append(f'<text x="{cx:.2f}" y="{cy:.2f}" font-size="4" text-anchor="middle" '
-                   f'fill="{ENGRAVE}" font-family="sans-serif">{text}</text>')
+                   f'fill="{ENGRAVE}" font-family="sans-serif">{escape(text)}</text>')
     out.append("</svg>")
     return "\n".join(out)
 

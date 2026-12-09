@@ -70,6 +70,12 @@ class TestCutKit(unittest.TestCase):
         for bed in ("600", "600x", "axb", "600x450x3"):
             self.assertEqual(cutkit.main(["--width", "10", "--depth", "10", "--height", "10", "--bed", bed]), 1)
 
+    def test_label_special_characters_keep_svg_valid(self):
+        import xml.dom.minidom
+        svg, _ = cutkit.build(100, 60, 40, 3, 0.15, 12, 600, 450, "Nuts & Bolts <M3>")
+        xml.dom.minidom.parseString(svg)  # raises if the SVG is broken
+        self.assertIn("Nuts &amp; Bolts &lt;M3&gt; front", svg)
+
 
 if __name__ == "__main__":
     unittest.main()
