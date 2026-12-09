@@ -47,4 +47,4 @@ Read this before your first cut. Your shop's own training and staff come first; 
 python -m unittest discover -s tests -v
 ```
 
-9 tests cover joint complements, axis-aligned outlines, kerf growth, a sweep across the front/bottom joint that checks every point belongs to exactly one panel, input checks, bed-size parsing, and bed-fit errors. They run on every push in GitHub Actions.
+10 tests cover joint complements, axis-aligned outlines, kerf growth, a sweep across the front/bottom joint that checks every point belongs to exactly one panel, input checks, bed-size parsing, label escaping, and bed-fit errors. They run on every push in GitHub Actions.
