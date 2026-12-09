@@ -219,8 +219,12 @@ def main(argv=None):
     except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
-    with open(a.out, "w") as f:
-        f.write(svg)
+    try:
+        with open(a.out, "w") as f:
+            f.write(svg)
+    except OSError as e:
+        print(f"error: could not write {a.out}: {e.strerror}", file=sys.stderr)
+        return 1
     print(f"wrote {a.out}: {len(placed)} parts")
     return 0
 
