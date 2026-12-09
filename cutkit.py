@@ -208,7 +208,11 @@ def main(argv=None):
     ap.add_argument("--label", default="", help="text engraved on each part, e.g. a tool name")
     ap.add_argument("-o", "--out", default="bin.svg")
     a = ap.parse_args(argv)
-    bed_w, bed_h = (float(v) for v in a.bed.lower().split("x"))
+    try:
+        bed_w, bed_h = (float(v) for v in a.bed.lower().split("x"))
+    except ValueError:
+        print(f"error: --bed must look like 600x450, got {a.bed!r}", file=sys.stderr)
+        return 1
     try:
         svg, placed = build(a.width, a.depth, a.height, a.thickness, a.kerf, a.finger, bed_w, bed_h, a.label)
     except ValueError as e:
