@@ -66,6 +66,10 @@ class TestCutKit(unittest.TestCase):
         self.assertIn('fill="#0000FF"', svg)
         self.assertIn("Calipers front", svg)
 
+    def test_bad_bed_size_gives_error_not_crash(self):
+        for bed in ("600", "600x", "axb", "600x450x3"):
+            self.assertEqual(cutkit.main(["--width", "10", "--depth", "10", "--height", "10", "--bed", bed]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
